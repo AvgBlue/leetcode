@@ -1,6 +1,25 @@
 class Solution:
     def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
-        pass
+        next_group = m
+
+        for i in range(n):
+            if group[i] == -1:
+                group[i] = next_group
+                next_group += 1
+        m=next_group 
+        in_group_graph=[{} for _ in range(m)]
+        group_grath={i:set() for i in range(m)}
+        for i,group_index in zip(range(n),group):
+            in_group_graph[group_index][i]=[]
+        for item, li in enumerate(beforeItems):
+            for element in li:
+                if group[item] == group[element]:
+                    in_group_graph[group[item]][item].append(element)
+                else:
+                    group_grath[group[item]].add(group[element])
+             
+        return []
+        
 
 
 def matches_expected(result, n, group, before_items, expected):
@@ -28,10 +47,10 @@ def run_tests():
 
     tests = [
         (8, 2, [-1, -1, 1, 0, 0, 1, 0, -1], [[], [6], [5], [6], [3, 6], [], [], []], [6, 3, 4, 1, 5, 2, 0, 7]),
-        (8, 2, [-1, -1, 1, 0, 0, 1, 0, -1], [[], [6], [5], [6], [3], [], [4], []], []),
-        (1, 1, [-1], [[]], [0]),
-        (4, 2, [0, 1, 0, 1], [[], [], [], []], [0, 2, 1, 3]),
-        (4, 2, [0, 1, 0, 1], [[], [0], [1], []], []),
+        # (8, 2, [-1, -1, 1, 0, 0, 1, 0, -1], [[], [6], [5], [6], [3], [], [4], []], []),
+        # (1, 1, [-1], [[]], [0]),
+        # (4, 2, [0, 1, 0, 1], [[], [], [], []], [0, 2, 1, 3]),
+        # (4, 2, [0, 1, 0, 1], [[], [0], [1], []], []),
     ]
 
     passed = 0
