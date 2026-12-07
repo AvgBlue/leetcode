@@ -1,9 +1,38 @@
-from collections import Counter
+from collections import Counter, defaultdict
 
 
 class Solution:
+
+    
     def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
-        pass
+        len_pairs = len(pairs)
+        graph={i:[] for i in range(len_pairs)}
+        start_dict=defaultdict(list)
+        for i,pair in enumerate(pairs):
+            start_dict[pair[0]].append(i)
+        for i,pair in enumerate(pairs):
+            graph[i]=start_dict[pair[1]]
+        print(graph)
+
+        def topological_sort(grath:dict[int,list]):
+            visited=set()
+            entry=[]
+            exit=[]
+            time=0
+            def dfs(u):
+                if u in visited:
+                    return 
+                visited.add(u)
+                entry.append(u)
+                for v in graph[u]:
+                    dfs(v)
+
+                exit.append(u)
+            for u in graph.keys():
+                dfs(u)
+            return exit[::-1]
+        sorted_order=topological_sort(graph)
+        return [pairs[i] for i in sorted_order]
 
 
 def is_valid(pairs, actual):

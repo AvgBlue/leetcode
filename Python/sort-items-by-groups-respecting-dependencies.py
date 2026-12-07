@@ -17,7 +17,24 @@ class Solution:
                     in_group_graph[group[item]][item].append(element)
                 else:
                     group_grath[group[item]].add(group[element])
-             
+            def topological_sort(graph:dict[int,list]):
+                visited=set()
+                entry=[]
+                exit=[]
+                time=0
+                def dfs(u):
+                    if u in visited:
+                        return 
+                    visited.add(u)
+                    entry.append(u)
+                    for v in graph[u]:
+                        dfs(v)
+
+                    exit.append(u)
+                for u in graph.keys():
+                    dfs(u)
+                return exit[::-1]
+     
         return []
         
 
