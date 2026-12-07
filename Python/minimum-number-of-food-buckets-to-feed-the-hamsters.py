@@ -1,6 +1,12 @@
 class Solution:
     def minimumBuckets(self, hamsters: str) -> int:
-        pass
+        len_mansters=len(hamsters)
+        for i,c in enumerate(list(hamsters)):
+            if not (c=='H' and ((i>0 and hamsters[i-1]=='.') or (i<len_mansters-1 and hamsters[i+1]=='.'))):
+                return -1
+                 
+        return 0
+
 
 
 def run_tests():
