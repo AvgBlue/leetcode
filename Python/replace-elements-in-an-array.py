@@ -1,6 +1,13 @@
 class Solution:
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
-        pass
+        nums_dict = {num: i for i, num in enumerate(nums)}
+
+        for old_val,new_val in operations:
+            index=nums_dict[old_val]
+            nums_dict[new_val]=index
+            nums[index]=new_val
+
+        return nums
 
 
 def run_tests():
