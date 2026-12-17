@@ -3,11 +3,44 @@ from typing import List
 
 class Solution:
     def longestSubarray(self, nums: List[int]) -> int:
-        pass
+        len_nums = len(nums)
+        if len_nums == 1:
+            return 1
+
+        pref = [1] * len_nums
+
+        pref = [1] * len_nums
+        length = 1
+
+        for i in range(1, len_nums):
+            if nums[i-1] <= nums[i]:
+                length += 1
+            else:
+                pref[i-length:i] = [length] * length
+                length = 1
+        pref[len_nums-length:] = [length] * length
+
+        result = max(pref)
+
+        if result == len_nums:
+            return result
+
+        result += 1
+
+        for i in range(1, len_nums-1):
+            if (
+                (nums[i-1] > nums[i] or nums[i] > nums[i+1])
+                and nums[i-1] <= nums[i+1]
+            ):
+                if result < pref[i-1] + pref[i+1]:
+                    result = pref[i-1] + pref[i+1]
+
+        return result
 
 
 def run_tests():
     cases = [
+        ([10, 12, 100, 14, 16, 18,1, 2, 3, 4, 99, 6, 7, 8, 9, 10], 10),
         ([1, 2, 3, 1, 2], 4),
         ([2, 2, 2, 2, 2], 5),
         ([7], 1),
