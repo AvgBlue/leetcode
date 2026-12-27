@@ -1,6 +1,17 @@
+from collections import defaultdict
+
+
 class Solution:
     def trafficSignal(self, timer: int) -> str:
-        pass
+        if timer==0:
+            return "Green"
+        elif timer==30:
+            return "Orange"
+        elif 30 < timer <= 90:
+            return "Red"
+        else:
+            return "Invalid"
+
 
 
 def run_tests() -> None:
