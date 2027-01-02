@@ -1,6 +1,16 @@
+from collections import Counter
+
+
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        pass
+        states = [False] * 101
+
+        for bulb in bulbs:
+            states[bulb] = not states[bulb]
+
+        return [i for i in range(1, 101) if states[i]]
+        
+        
 
 
 def run_tests() -> None:

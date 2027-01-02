@@ -1,6 +1,10 @@
 class Solution:
     def findCenter(self, edges: list[list[int]]) -> int:
-        pass
+        e1=edges[0]
+        e2=edges[1]
+        if e1[0] in e2:
+            return e1[0]
+        return e1[1]
 
 
 def run_tests():

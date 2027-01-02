@@ -1,6 +1,19 @@
 class Solution:
     def kthDistinct(self, arr: list[str], k: int) -> str:
-        pass
+        count_dict={}
+        for c in arr:
+            if c not in count_dict:
+                count_dict[c]=1
+            else:
+                count_dict[c]+=1
+        arr_set=list(set(arr))
+        arr_set.sort(key=lambda c:count_dict[c])
+        print(count_dict)
+        print(arr_set)
+        if len(arr_set)>k:
+            return arr_set[k-1]
+        else:
+            return arr_set[-1]
 
 
 def run_tests():
